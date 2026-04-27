@@ -1,0 +1,22 @@
+## Experiment: {node_id}
+Status: {experiment_status}
+
+## Experiment Metrics
+{experiment_metrics}
+
+## Feedback Agent Outputs
+The following agents independently analyzed this experiment. Synthesize their hypothesis updates and new hypothesis candidates.
+
+{feedback_outputs}
+
+## Existing Hypotheses in Memory
+Check proposed new hypotheses against these existing ones to avoid duplicates.
+
+{existing_hypotheses}
+
+## Your Task
+1. **Synthesize hypothesis updates**: If multiple agents update the same hyp_id, combine into ONE update with synthesized reasoning and strength.
+2. **Synthesize new hypotheses**: Merge overlapping proposals from different agents. Check against existing hypotheses — if already covered, convert to an update instead. Maximum 2 new hypotheses.
+3. **Pass through implementation notes**: Relay any implementation notes from the diagnostic agent.
+
+Respond with a JSON object containing hypothesis_updates, new_hypotheses, and implementation_notes.

@@ -1,0 +1,21 @@
+Research Direction:
+{research_direction}
+
+Experiment Status:
+FAILED
+Error: {error_message}
+
+Proposed Architecture:
+{architecture_summary}
+
+Model Code:
+{model_code}
+
+Stdout Log:
+{stdout_full}
+
+Stderr Log:
+{stderr_full}
+
+Hypotheses Being Tested:
+{tested_hypothesis_section}

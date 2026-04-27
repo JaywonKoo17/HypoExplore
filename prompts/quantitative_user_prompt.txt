@@ -1,0 +1,11 @@
+Research Direction:
+{research_direction}
+
+Proposed Architecture:
+{architecture_summary}
+
+Experiment Metrics and Logs:
+{experiment_metrics_and_logs}
+
+Hypotheses Being Tested:
+{tested_hypothesis_section}

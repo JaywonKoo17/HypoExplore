@@ -1,0 +1,123 @@
+[
+  {
+    "title": "MLP-Mixer: An all-MLP Architecture for Vision",
+    "year": 2021,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2105.01601",
+    "key_idea": "Replaces the attention mechanism entirely with two types of MLP layers (one mixing features per patch and one mixing across patches), proving that competitive vision models can be built with no all-to-all attention.",
+    "tags": ["MLP", "attention-free"]
+  },
+  {
+    "title": "MetaFormer Is Actually What You Need for Vision",
+    "year": 2022,
+    "venue": "CVPR",
+    "url": "https://arxiv.org/abs/2111.11418",
+    "key_idea": "Shows that the Transformer’s general architecture (MetaFormer) works even without attention by using a simple pooling token mixer (PoolFormer), highlighting that strong vision performance can be achieved with no dot-product attention at all.",
+    "tags": ["pooling", "attention-free"]
+  },
+  {
+    "title": "FNet: Mixing Tokens with Fourier Transforms",
+    "year": 2022,
+    "venue": "NAACL",
+    "url": "https://arxiv.org/abs/2105.03824",
+    "key_idea": "Eliminates learned self-attention by applying a fixed Fourier Transform to mix token information, achieving Transformer-like accuracy on language tasks while drastically reducing complexity compared to standard all-to-all attention.",
+    "tags": ["fourier-transform", "attention-free"]
+  },
+  {
+    "title": "Pay Attention to MLPs",
+    "year": 2021,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2105.08050",
+    "key_idea": "Introduces the gated MLP (gMLP) architecture, which uses a spatial gating MLP block in place of self-attention, demonstrating that an MLP-based token interaction can match Transformers in vision and language tasks without any explicit attention.",
+    "tags": ["MLP", "gating", "attention-free"]
+  },
+  {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "venue": "ICCV",
+    "url": "https://arxiv.org/abs/2103.14030",
+    "key_idea": "Uses non-overlapping local self-attention windows that shift between layers to enable cross-window connections, building a hierarchical multi-scale transformer that achieves linear complexity in image size instead of global all-to-all attention.",
+    "tags": ["local-attention", "hierarchical", "vision-transformer"]
+  },
+  {
+    "title": "Stand-Alone Self-Attention in Vision Models",
+    "year": 2019,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/1906.05909",
+    "key_idea": "Demonstrates that convolution can be completely replaced by self-attention layers in a CNN-like architecture (e.g. a modified ResNet), yielding a fully attentional vision model that matches or exceeds the original’s performance with fewer parameters, rather than using attention only as an add-on.",
+    "tags": ["self-attention", "conv-free"]
+  },
+  {
+    "title": "Axial-DeepLab: Stand-Alone Axial-Attention for Panoptic Segmentation",
+    "year": 2020,
+    "venue": "ECCV",
+    "url": "https://arxiv.org/abs/2003.07853",
+    "key_idea": "Factorizes 2D self-attention into two one-dimensional attentions (one over height and one over width axes) to drastically reduce computation, allowing near global-range attention within each dimension and enabling long-range context capture more efficiently than standard full 2D attention.",
+    "tags": ["axial-attention", "sparse-attention"]
+  },
+  {
+    "title": "Rethinking Attention with Performers",
+    "year": 2021,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/2009.14794",
+    "key_idea": "Introduces a linear-time attention mechanism using random feature mapping (FAVOR+) to approximate softmax attention, achieving provably accurate attention estimates with linear space/time complexity, unlike the quadratic cost of full attention.",
+    "tags": ["linear-attention", "random-features"]
+  },
+  {
+    "title": "Big Bird: Transformers for Longer Sequences",
+    "year": 2020,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2007.14062",
+    "key_idea": "Employs a sparse attention pattern combining local windowed attention, a few global tokens, and random sparse connections to reduce complexity to linear in sequence length, enabling Transformers to handle extremely long sequences while retaining the expressiveness of full attention.",
+    "tags": ["sparse-attention", "long-sequences"]
+  },
+  {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": 2020,
+    "venue": "ICML",
+    "url": "https://arxiv.org/abs/2006.16236",
+    "key_idea": "Reformulates self-attention as a linear dot-product of kernel feature maps, allowing the Transformer to be computed in an autoregressive, recurrent manner with O(N) complexity and up to thousands-fold speedups, in contrast to standard quadratic attention.",
+    "tags": ["linear-attention", "kernel-trick"]
+  },
+  {
+    "title": "Efficient Content-Based Sparse Attention with Routing Transformers",
+    "year": 2020,
+    "venue": "TACL",
+    "url": "https://arxiv.org/abs/2003.05997",
+    "key_idea": "Uses an online k-means clustering-based routing mechanism to create dynamic sparse attention: queries and keys are clustered by content similarity and attend only within clusters (plus local neighborhoods), cutting attention complexity (to ~O(n^1.5)) versus full attention while improving long-sequence modeling.",
+    "tags": ["sparse-attention", "clustering"]
+  },
+  {
+    "title": "Vision GNN: An Image is Worth Graph of Nodes",
+    "year": 2022,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2206.00272",
+    "key_idea": "Represents an image as a graph of patch nodes and replaces attention with graph neural network operations (graph convolution/message passing) to exchange information among patches, providing a flexible alternative to the Transformer that captures relationships via a learned graph rather than full pairwise attention.",
+    "tags": ["graph-based", "attention-free"]
+  },
+  {
+    "title": "VMamba: Visual State Space Model",
+    "year": 2024,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2401.10166",
+    "key_idea": "Adapts a state-space sequence model (Mamba) to vision by using Visual State-Space (VSS) blocks with a 2D Selective Scan, which scans image tokens along multiple routes to gather global context in linear time, offering a transformer alternative that achieves global receptive fields without quadratic attention complexity.",
+    "tags": ["state-space-model", "linear-time"]
+  },
+  {
+    "title": "Vision-RWKV: Efficient and Scalable Visual Perception with RWKV-Like Architectures",
+    "year": 2025,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/2403.02308",
+    "key_idea": "Introduces a recurrent neural network-style vision backbone derived from the RWKV language model, which processes image patches sequentially with receptance-weighted key-value dynamics; it attains global interaction capability with linear complexity and no need for windowed attention, outperforming ViTs on high-resolution inputs in speed and memory.",
+    "tags": ["recurrent", "efficient"]
+  },
+  {
+    "title": "Hypergraph Vision Transformers: Images are More than Nodes, More than Edges",
+    "year": 2025,
+    "venue": "CVPR",
+    "url": "https://arxiv.org/abs/2504.08710",
+    "key_idea": "Integrates a bipartite hypergraph structure into the Vision Transformer, introducing hyperedge tokens alongside patch tokens and using structured multi-head attention between them to model higher-order relationships among patches; this dynamic hypergraph attention scheme captures complex semantic interactions beyond pairwise attention while sparsifying connections for efficiency.",
+    "tags": ["hypergraph", "higher-order"]
+  }
+]
+

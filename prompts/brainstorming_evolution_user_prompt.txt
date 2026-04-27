@@ -1,0 +1,18 @@
+Research Direction:
+{research_direction}
+
+Performance Targets:
+- 95% accuracy on CIFAR-10, better efficiency than ResNet-50
+- Training around 1 minute on single GPU (avoid overly complex operations)
+
+Parent architecture:
+{parent_architecture}
+
+Parent Performance:
+{parent_performance}
+
+Feedback from Parent architecture:
+{feedback_summary}
+
+Hypothesis Memory:
+{hypothesis_memory}

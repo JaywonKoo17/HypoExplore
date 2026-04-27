@@ -1,0 +1,7 @@
+Design exactly {count} fundamentally DISTINCT neural network architectures following the research direction below. Each architecture must be novel, achieve high accuracy, train fast, and propose DIFFERENT hypotheses. They should generalize to other computer vision datasets.
+
+Performance Targets (for ALL ideas):
+- 85% accuracy on MedMNIST (DermaMNIST/TissueMNIST/OrganSMNIST), better efficiency than ResNet-50
+- Training around 1 minute on single GPU (avoid overly complex operations)
+
+RESEARCH DIRECTION: {research_direction}

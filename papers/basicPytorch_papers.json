@@ -1,0 +1,99 @@
+[
+    {
+      "title": "TimeMixer: Decomposable Multiscale Mixing for Time Series Forecasting",
+      "year": 2024,
+      "venue": "ICLR",
+      "url": "https://arxiv.org/abs/2405.14616",
+      "key_idea": "Proposes **TimeMixer**, a fully MLP-based network for time-series forecasting that achieves state-of-the-art results using only basic operations (linear layers with ReLU/normalization) without any convolutions or self-attention:contentReference[oaicite:0]{index=0}.",
+      "tags": ["MLP", "time-series", "attention-free", "linear-layers-only"]
+    },
+    {
+      "title": "Retentive Network: A Successor to Transformer for Large Language Models",
+      "year": 2024,
+      "venue": "NeurIPS",
+      "url": "https://arxiv.org/abs/2307.08621",
+      "key_idea": "Introduces **RetNet**, an attention-free sequence model for language modeling that replaces Transformer attention with a recurrent “retention” mechanism (purely linear gating and decay operations), achieving Transformer-level performance with only basic tensor operations:contentReference[oaicite:1]{index=1}:contentReference[oaicite:2]{index=2}.",
+      "tags": ["MLP", "attention-free", "recurrent", "language-model"]
+    },
+    {
+      "title": "RivuletMLP: An MLP-based Architecture for Efficient Compressed Video Quality Enhancement",
+      "year": 2025,
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/He_RivuletMLP_An_MLP-based_Architecture_for_Efficient_Compressed_Video_Quality_Enhancement_CVPR_2025_paper.html",
+      "key_idea": "Presents **RivuletMLP**, a video restoration network built entirely on MLP blocks (with novel feature alignment and mixing modules) to model spatio-temporal information without any conv or attention layers, demonstrating that MLPs can capture spatial dependencies “without convolution operations”:contentReference[oaicite:3]{index=3}.",
+      "tags": ["MLP", "video-restoration", "conv-free", "attention-free"]
+    },
+    {
+      "title": "Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data",
+      "year": 2024,
+      "venue": "NeurIPS",
+      "url": "https://arxiv.org/abs/2407.04491",
+      "key_idea": "Introduces **RealMLP**, an improved multilayer perceptron architecture for tabular data that uses only standard linear layers and non-linearities yet matches or exceeds the performance of more complex models, offering an excellent accuracy–efficiency tradeoff with no specialized layers:contentReference[oaicite:4]{index=4}.",
+      "tags": ["MLP", "tabular-data", "linear-layers-only", "attention-free"]
+    },
+    {
+      "title": "MLP-Mixer: An all-MLP Architecture for Vision",
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "url": "https://arxiv.org/abs/2105.01601",
+      "key_idea": "Introduces an image architecture based exclusively on MLP layers that separately mix features per patch and across patches, achieving competitive ImageNet classification accuracy without any convolution or self-attention:contentReference[oaicite:0]{index=0}.",
+      "tags": ["MLP", "attention-free", "convolution-free"]
+    },
+    {
+      "title": "Pay Attention to MLPs",
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "url": "https://arxiv.org/abs/2105.08050",
+      "key_idea": "Proposes a gated MLP architecture (gMLP) that matches transformer models on image classification and language modeling tasks, demonstrating that complex self-attention mechanisms can be replaced by simple MLP layers with gating:contentReference[oaicite:1]{index=1}.",
+      "tags": ["MLP", "attention-free", "linear-layers-only"]
+    },
+    {
+      "title": "ResMLP: Feedforward networks for image classification with data-efficient training",
+      "year": 2021,
+      "venue": "arXiv 2021",
+      "url": "https://arxiv.org/abs/2105.03404",
+      "key_idea": "Presents a pure MLP-based residual architecture for image classification that alternates patch-wise linear projections and per-patch feedforward layers, and achieves surprisingly strong ImageNet accuracy when trained with heavy augmentation and distillation:contentReference[oaicite:2]{index=2}.",
+      "tags": ["MLP", "attention-free", "residual"]
+    },
+    {
+      "title": "Vision Permutator: A Permutable MLP-Like Architecture for Visual Recognition",
+      "year": 2021,
+      "venue": "arXiv 2021",
+      "url": "https://arxiv.org/abs/2106.12368",
+      "key_idea": "Separates spatial token mixing along height and width dimensions using simple linear projections, then permutes and merges them to form an attention-free vision backbone (ViP) that achieves 81.5% ImageNet top-1 accuracy with 25M parameters (83.2% at 88M), outperforming comparably-sized CNNs and Transformers without using any convolution or self-attention:contentReference[oaicite:3]{index=3}:contentReference[oaicite:4]{index=4}.",
+      "tags": ["MLP", "attention-free", "permutation"]
+    },
+    {
+      "title": "S2-MLP: Spatial-Shift MLP Architecture for Vision",
+      "year": 2022,
+      "venue": "WACV 2022",
+      "url": "https://arxiv.org/abs/2106.07477",
+      "key_idea": "Replaces the token-mixing MLP from Mixer with a simple, parameter-free spatial shift operation to enable cross-patch feature communication, achieving higher ImageNet accuracy than MLP-Mixer and matching ViT’s performance with significantly fewer parameters:contentReference[oaicite:5]{index=5}.",
+      "tags": ["MLP", "attention-free", "spatial-shift"]
+    },
+    {
+      "title": "AS-MLP: An Axial Shifted MLP Architecture for Vision",
+      "year": 2022,
+      "venue": "ICLR 2022",
+      "url": "https://arxiv.org/abs/2107.08391",
+      "key_idea": "Introduces an axial-shifted MLP that shifts feature maps along horizontal and vertical axes to capture local dependencies, enabling a pure MLP backbone to reach 83.3% ImageNet accuracy and even handle detection and segmentation tasks with performance competitive to Swin Transformer:contentReference[oaicite:6]{index=6}.",
+      "tags": ["MLP", "attention-free", "axial-shift"]
+    },
+    {
+      "title": "CycleMLP: A MLP-like Architecture for Dense Prediction",
+      "year": 2022,
+      "venue": "ICLR 2022",
+      "url": "https://arxiv.org/abs/2107.10224",
+      "key_idea": "Develops an all-MLP vision backbone that uses local window MLP layers with cyclic shifting to connect adjacent windows, attaining linear scaling with image size and arbitrary input resolution; CycleMLP matches or surpasses prior MLP-based models and even transformer baselines like Swin on image segmentation and object detection benchmarks:contentReference[oaicite:7]{index=7}:contentReference[oaicite:8]{index=8}.",
+      "tags": ["MLP", "attention-free", "local-windows"]
+    },
+    {
+      "title": "Hire-MLP: Vision MLP via Hierarchical Rearrangement",
+      "year": 2022,
+      "venue": "CVPR 2022",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Guo_Hire-MLP_Vision_MLP_via_Hierarchical_Rearrangement_CVPR_2022_paper.html",
+      "key_idea": "Presents a hierarchical MLP architecture that rearranges and shifts tokens both within and across image regions, allowing it to capture local and global information; this attention-free model achieves 83.8% top-1 accuracy on ImageNet and competitive object detection and segmentation results, outperforming previous MLP-based and transformer models of similar complexity:contentReference[oaicite:9]{index=9}.",
+      "tags": ["MLP", "attention-free", "hierarchical"]
+    }
+  ]
+  

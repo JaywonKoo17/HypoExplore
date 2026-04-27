@@ -1,0 +1,19 @@
+Research Direction:
+{research_direction}
+
+Proposed Architecture:
+{architecture_summary}
+
+Heatmap Method: {heatmap_method}
+
+Image Ordering:
+{image_ordering}
+
+Misclassified Samples:
+{samples_context}
+
+Confusion Patterns:
+{confusion_context}
+
+Hypotheses Being Tested:
+{tested_hypothesis_section}

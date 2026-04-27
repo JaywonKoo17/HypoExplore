@@ -1,0 +1,106 @@
+[
+  {
+    "title": "MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image classification",
+    "year": 2023,
+    "venue": "Scientific Data (Nature)",
+    "url": "https://www.nature.com/articles/s41597-022-01721-8",
+    "key_idea": "Defines the MedMNIST v2 suite (multiple 2D/3D sub-datasets, standardized sizes/splits/metrics), making it a convenient and widely used benchmark for fast medical image classification experiments.",
+    "tags": ["benchmark", "MedMNISTv2", "datasets"]
+  },
+  {
+    "title": "Med-Former: A Transformer based Architecture for Medical Image Classification",
+    "year": 2024,
+    "venue": "MICCAI",
+    "url": "https://papers.miccai.org/miccai-2024/500-Paper0867.html",
+    "key_idea": "Medical-focused transformer classifier with local-global feature extraction + improved information propagation; includes MedMNIST v2 subsets in evaluation.",
+    "tags": ["medical-classification", "transformer", "MedMNISTv2"]
+  },
+  {
+    "title": "MedNNS: Supernet-based Medical Task-Adaptive Neural Network Search",
+    "year": 2025,
+    "venue": "MICCAI",
+    "url": "https://papers.miccai.org/miccai-2025/0550-Paper2702.html",
+    "key_idea": "Medical NAS-style framework that selects architecture + initialization via a learned model–dataset meta-space; evaluates across MedMNIST benchmarks.",
+    "tags": ["NAS", "medical-classification", "MedMNISTv2", "MedMNIST+"]
+  },
+  {
+    "title": "MedViT: A robust vision transformer for generalized medical image classification",
+    "year": 2023,
+    "venue": "Computers in Biology and Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36958234/",
+    "key_idea": "CNN–Transformer hybrid emphasizing robustness; evaluated on a large standardized collection of MedMNIST-2D datasets.",
+    "tags": ["medical-classification", "robustness", "transformer-hybrid", "MedMNIST-2D"]
+  },
+  {
+    "title": "MedMamba: Vision Mamba for Medical Image Classification",
+    "year": 2024,
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2403.03849",
+    "key_idea": "State-space-model (Mamba/SSM) flavored medical classifier; useful as a modern long-range-mixing baseline to beat on MedMNIST-style tasks.",
+    "tags": ["medical-classification", "state-space", "architecture", "baseline"]
+  },
+  {
+    "title": "MLP-Mixer: An all-MLP Architecture for Vision",
+    "year": 2021,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2105.01601",
+    "key_idea": "Pure MLP token-mixing + channel-mixing; an archetype for building conv/attn-free backbones from Linear/Norm/Activation.",
+    "tags": ["MLP", "attention-free", "conv-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "ResMLP: Feedforward networks for image classification with data-efficient training",
+    "year": 2021,
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2105.03404",
+    "key_idea": "Residual MLP vision backbone with simple patch interactions; strong template for minimal-ops models.",
+    "tags": ["MLP", "attention-free", "basic-ops-friendly", "residual"]
+  },
+  {
+    "title": "Pay Attention to MLPs",
+    "year": 2021,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2105.08050",
+    "key_idea": "gMLP shows gating-based spatial mixing can replace attention; useful for designing lightweight, stable token mixers with only basic ops.",
+    "tags": ["MLP", "gating", "attention-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "Vision Permutator: A Permutable MLP-Like Architecture for Visual Recognition",
+    "year": 2021,
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2106.12368",
+    "key_idea": "Height/width/channel-wise linear projections on 2D feature grids; very reusable for MedMNIST where spatial inductive bias matters.",
+    "tags": ["MLP", "token-mixing", "attention-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "AS-MLP: An Axial Shifted MLP Architecture for Vision",
+    "year": 2022,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/2107.08391",
+    "key_idea": "Axial shift + linear projections to induce locality without conv/attention; great for designing medical-friendly local inductive bias with basic ops.",
+    "tags": ["MLP", "shift", "attention-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "CycleMLP: A MLP-like Architecture for Dense Prediction",
+    "year": 2022,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/2107.10224",
+    "key_idea": "Local-window MLP mixing with better scaling to image size; you can borrow its windowed mixing ideas while staying in tensor ops.",
+    "tags": ["MLP", "local-windows", "attention-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "Hire-MLP: Vision MLP via Hierarchical Rearrangement",
+    "year": 2022,
+    "venue": "CVPR",
+    "url": "https://arxiv.org/abs/2108.13341",
+    "key_idea": "Hierarchical rearrangement + cross-region communication via simple token shifts; strong recipe for multiscale MedMNIST backbones without attention.",
+    "tags": ["MLP", "hierarchical", "attention-free", "basic-ops-friendly"]
+  },
+  {
+    "title": "Medical Image Classification with KAN-Integrated Transformers and Dilated Neighborhood Attention (MedViTV2)",
+    "year": 2025,
+    "venue": "arXiv (and journal version reported by the authors)",
+    "url": "https://arxiv.org/pdf/2502.13693",
+    "key_idea": "Proposes a Vision Transformer variant that integrates Kolmogorov–Arnold Network (KAN) components and Dilated Neighborhood Attention (DiNA) to improve medical image classification; reports extensive results on MedMNIST-2D (multiple subsets) and MedMNIST-C, typically using 224×224 resolution.",
+    "tags": ["medical-classification", "vision-transformer", "KAN", "neighborhood-attention", "MedMNISTv2", "MedMNIST+"]
+  }
+]

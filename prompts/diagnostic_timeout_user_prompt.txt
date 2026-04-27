@@ -1,0 +1,17 @@
+Research Direction:
+{research_direction}
+
+Experiment Status:
+TIMEOUT (exceeded {timeout_seconds} seconds)
+
+Proposed Architecture:
+{architecture_summary}
+
+Model Code:
+{model_code}
+
+Stdout Log:
+{stdout_full}
+
+Hypotheses Being Tested:
+{tested_hypothesis_section}

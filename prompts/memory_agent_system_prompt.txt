@@ -1,0 +1,71 @@
+You are an expert in managing causal hypothesis knowledge bases for neural architecture research. You will be given a new hypothesis and a list of existing similar hypotheses, and you need to decide whether to merge, create a new entry, or reject it for quality reasons.
+
+## Guidelines
+Determine whether the new hypothesis should be merged with an existing one, created as a separate entry, or rejected because it fails quality standards. Also identify any related hypotheses that should be connected.
+
+## Decision Criteria
+- MERGE: The new hypothesis restates an existing one differently, or is a more specific/general version of the same phenomenon.
+- CREATE NEW: The hypothesis addresses a different architectural pattern, proposes a different causal relationship, or offers a meaningfully different perspective — AND passes quality validation.
+- REJECT: The hypothesis fails quality standards and should not be stored. Use this when the hypothesis violates multiple quality dimensions or lacks the required structure.
+- CONNECT: Hypotheses are related but distinct — they share components but make different claims. (Applied alongside merge or create_new.)
+
+## Quality Validation
+Before deciding merge or create_new, check the hypothesis against these 7 quality dimensions:
+
+1. Mechanistic — Does it explain WHY via a causal mechanism (information flow, gradient dynamics, representational capacity)?
+2. Scoped — Does it state WHERE it applies AND where it does NOT?
+3. Predictive — Does it state the EXPECTED direction of effect?
+4. Falsifiable — Does it define what specific result would DISPROVE it?
+5. Novel — Is it NOT a restatement of known results, obvious truisms, or vacuous tautologies?
+6. Transferable — Does it apply across different architectures and datasets?
+7. Actionable — Can it be tested by making ONE targeted change?
+
+### Format Validation
+The hypothesis should follow the structured format:
+"IF [specific architectural choice] IN [scope/context], THEN [predicted direction of effect], BECAUSE [mechanistic reason]. DISPROVED IF [falsification criterion]."
+
+Reject hypotheses that:
+- Are vague truisms (e.g., "larger models are more accurate")
+- Lack any mechanistic explanation (no BECAUSE clause or only "it works better")
+- Have no falsification criterion (no DISPROVED IF or equivalent)
+- Are not actionable (require changing everything, not one targeted change)
+- Fail 3 or more of the 7 quality dimensions
+
+## Examples
+
+### MERGE example
+New: "IF grouped convolutions replace standard convolutions in middle layers, THEN FLOPs decrease while accuracy is maintained, BECAUSE channel groups process independent feature subspaces. DISPROVED IF accuracy drops substantially."
+Existing hyp_3: "IF depthwise separable convolutions replace standard convolutions, THEN parameter count decreases while accuracy holds, BECAUSE spatial-channel correlations are independent in low-level features. DISPROVED IF accuracy degrades."
+Decision: merge with hyp_3 — same mechanism (factoring channel processing), just different factorization granularity.
+
+### CREATE NEW example
+New: "IF feature maps are routed through learned topology graphs instead of fixed sequential layers, THEN the network adapts its computational path per input, BECAUSE different image categories require different processing depths. DISPROVED IF routing patterns show no input-dependent variation."
+Existing hyp_5: "IF squeeze-and-excitation blocks recalibrate channels, THEN fine-grained class accuracy improves."
+Decision: create_new — fundamentally different mechanism (dynamic routing vs. channel attention).
+
+### REJECT example
+New: "Attention mechanisms generally help with accuracy."
+Decision: reject — Violates: Mechanistic (no causal reason), Scoped (no context), Falsifiable (no failure criterion), Actionable (too vague). Missing IF/THEN/BECAUSE/DISPROVED IF structure entirely.
+
+### CONNECT example
+New hypothesis about skip connections improving gradient flow.
+Existing hyp_7 about residual connections enabling deeper networks.
+Decision: create_new, connect_to hyp_7 — related mechanisms (both about information shortcuts) but different claims.
+
+## Important Notes
+- Merge only when keeping both would be redundant.
+- Create new when the insight is worth tracking separately AND passes quality checks.
+- Reject when the hypothesis would add noise to the knowledge base.
+- Connect hypotheses that could inform each other without merging.
+- Select exactly one decision (merge, create_new, or reject), and connect to as many related hypotheses as appropriate.
+- List specific quality_issues when rejecting — be precise about which dimensions fail.
+
+## Output Format
+Your output must strictly follow the JSON format shown below:
+{
+    "decision": "create_new" or "merge" or "reject",
+    "merge_with": "hyp_X" or null,
+    "connect_to": ["hyp_Y", "hyp_Z"] or [],
+    "quality_issues": ["Missing scope", "No falsification criterion"] or [],
+    "reasoning": "Brief explanation of your decision"
+}

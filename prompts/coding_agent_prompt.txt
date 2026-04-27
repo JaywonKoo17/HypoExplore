@@ -1,0 +1,5 @@
+Research Idea:
+{research_idea}
+
+Architecture Summary:
+{architecture_summary}

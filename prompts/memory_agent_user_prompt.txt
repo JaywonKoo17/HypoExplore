@@ -1,0 +1,20 @@
+New Hypothesis:
+"{new_hypothesis_text}"
+Tags: {new_hypothesis_tags}
+Source: {new_hypothesis_source}
+Created by: {new_hypothesis_created_by}
+
+## Quality Reference
+Before deciding, validate the hypothesis against these 7 dimensions:
+1. Mechanistic — Explains WHY via a causal mechanism?
+2. Scoped — States WHERE it applies and does NOT apply?
+3. Predictive — States expected direction of effect?
+4. Falsifiable — Defines what would DISPROVE it?
+5. Novel — Not restating known results or truisms?
+6. Transferable — Applies across architectures/datasets?
+7. Actionable — Testable with ONE targeted change?
+
+Expected format: "IF [choice] IN [scope], THEN [effect], BECAUSE [mechanism]. DISPROVED IF [falsification]."
+
+Existing Similar Hypotheses:
+{similar_hypotheses_formatted}

@@ -1,0 +1,19 @@
+# =============================================================================
+# Core agent runtime
+# =============================================================================
+openai>=1.40.0           # OpenAI Responses API (Idea, Coding, Feedback agents)
+google-genai>=1.0.0      # Gemini SDK (text + embedding API for the LLM judge)
+httpx>=0.27.0            # custom timeouts for the OpenAI client
+pyyaml>=6.0
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# =============================================================================
+# Training (per-dataset)
+# =============================================================================
+torch>=2.0.0
+torchvision>=0.15.0      # CIFAR-10 dataset + transforms
+medmnist>=3.0.0          # MedMNIST datasets (derma/tissue/breast/organs)
+scikit-learn>=1.3.0      # AUC + accuracy metrics in MedMNIST eval
+Pillow>=10.0.0           # image I/O for VLM error-analysis samples
+matplotlib>=3.7.0        # heatmap colormaps used by GradCAM/saliency overlays

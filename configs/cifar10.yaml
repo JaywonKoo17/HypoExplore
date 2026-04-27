@@ -1,0 +1,138 @@
+research:
+  direction: "Design a novel neural architecture composed purely of basic PyTorch tensor operations (e.g. Linear, ReLU, BatchNorm, Conv2d) for CIFAR-10 image classification." # "Design a novel attention mechanism where tokens influence each other through fundamentally different connection patterns than standard all-to-all self-attention."
+
+generation:
+  num_root_ideas: 5            # initial seed ideas
+  num_generations: 50          # evolutionary generations
+
+refinement:
+  max_recovery_attempts: 10
+  max_refinement_steps: 5
+
+# -----------------------------------------------------------------------------
+# LLM backbone.
+# -----------------------------------------------------------------------------
+model:
+  provider: "openai"
+  name: "gpt-5-mini"
+  temperature: 0.7
+  max_output_tokens: 32768
+
+# -----------------------------------------------------------------------------
+# Curated-paper grounding for the brainstorming agent.
+# -----------------------------------------------------------------------------
+search:
+  enabled: false
+  curated_papers:
+    enabled: true
+    file: "papers/basicPytorch_papers.json"
+
+# -----------------------------------------------------------------------------
+# Per-agent prompt files (resolved against prompts/<name>.txt)
+# -----------------------------------------------------------------------------
+prompts:
+  brainstorming:
+    batch_root_system: "brainstorming_batch_root_system_prompt"
+    batch_root_user: "brainstorming_batch_root_user_prompt"
+    evolution_system: "brainstorming_evolution_system_prompt"
+    evolution_user: "brainstorming_evolution_user_prompt"
+
+  memory_agent:
+    system: "memory_agent_system_prompt"
+    user: "memory_agent_user_prompt"
+
+  coding:
+    system: "coding_agent_system_prompt"
+    initial: "coding_agent_prompt"
+    fix_system: "coding_agent_fix_system_prompt"
+    fix_user: "coding_agent_fix_prompt"
+    refine_system: "coding_agent_refine_system_prompt"
+    refine_user: "coding_agent_refine_prompt"
+
+  quantitative:
+    hypothesis_system: "quantitative_system_prompt"
+    hypothesis_user: "quantitative_user_prompt"
+  qualitative:
+    heatmap_hypothesis_system: "qualitative_system_prompt"
+    heatmap_hypothesis_user: "qualitative_user_prompt"
+  causal:
+    system: "causal_system_prompt"
+    user: "causal_user_prompt"
+  diagnostic:
+    hypothesis_timeout_system: "diagnostic_timeout_system_prompt"
+    hypothesis_failed_system: "diagnostic_failed_system_prompt"
+    hypothesis_timeout_user: "diagnostic_timeout_user_prompt"
+    hypothesis_failed_user: "diagnostic_failed_user_prompt"
+
+  hypothesis_synthesis:
+    system: "hypothesis_synthesis_system_prompt"
+    user: "hypothesis_synthesis_user_prompt"
+
+# -----------------------------------------------------------------------------
+# Hardware / experiment runner
+# -----------------------------------------------------------------------------
+gpu_id: 0
+
+experiment:
+  dataset: "cifar10"
+  timeout_seconds: 1800        # 30-min hard cap per training run
+
+output:
+  workspace: null              # auto-create under results/ or specify a custom path
+  visualize: true
+  save_summary: true
+
+# -----------------------------------------------------------------------------
+# Causal hypothesis memory
+# -----------------------------------------------------------------------------
+causal_memory:
+  enabled: true
+  use_memory_agent: true
+  learning_rate: 0.20
+  similarity_threshold: 0.80
+  save_path: null
+  top_k_similar: 5
+  context:
+    hypothesis_selection: "thompson_diverse"
+  hypothesis_synthesis:
+    enabled: true
+    model: "gpt-5-mini"
+    temperature: 0.3
+
+# -----------------------------------------------------------------------------
+# Parent selection scoring (hypothesis-availability strategy)
+# -----------------------------------------------------------------------------
+selection:
+  accuracy_weight: 0.8
+  training_time_weight: 0.2
+  hypothesis_availability:
+    accuracy_weight: 0.85
+    efficiency_weight: 0.15
+    quality_weight: 0.6
+    availability_weight: 0.4
+    stochastic: true
+
+# -----------------------------------------------------------------------------
+# Redundancy filter (LLM-as-a-Judge)
+# -----------------------------------------------------------------------------
+novelty:
+  enabled: true
+  llm_judge:
+    model: "gpt-5-mini"
+    temperature: 0.1
+    top_k: 3
+    prompt: "intra_judge_system_prompt"
+    max_duplicate_retries: 2
+
+# -----------------------------------------------------------------------------
+# Four-agent feedback loop
+# -----------------------------------------------------------------------------
+feedback:
+  heatmaps: true
+  agents:
+    quantitative: true
+    qualitative: true
+    causal: true
+    diagnostic: true
+  vlm_model: "gpt-5-mini"
+  num_error_samples: 5

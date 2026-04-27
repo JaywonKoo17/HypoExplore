@@ -1,0 +1,14 @@
+Research Direction:
+{research_direction}
+
+Parent Architecture:
+{parent_architecture}
+
+Proposed Architecture:
+{proposed_architecture}
+
+Performance Comparison:
+{performance_comparison}
+
+Hypotheses Being Tested:
+{tested_hypothesis_section}

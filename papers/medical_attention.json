@@ -1,0 +1,114 @@
+[
+    {
+        "title": "MedMamba: Vision Mamba for Medical Image Classification",
+        "year": 2024,
+        "venue": "arXiv",
+        "url": "https://arxiv.org/abs/2403.03849",
+        "key_idea": "State-space-model (Mamba/SSM) flavored medical classifier; useful as a modern long-range-mixing baseline to beat on MedMNIST-style tasks.",
+        "tags": ["medical-classification", "state-space", "architecture", "baseline"]
+    },
+    {
+      "title": "Med-Former: A Transformer based Architecture for Medical Image Classification",
+      "year": 2024,
+      "venue": "MICCAI",
+      "url": "https://papers.miccai.org/miccai-2024/500-Paper0867.html",
+      "key_idea": "Medical-specific transformer variant that emphasizes multi-scale local–global interactions (windowed/shifted-style mixing) and inter-stage information flow via spatial attention fusion—an explicit departure from global all-to-all token mixing.",
+      "tags": ["medical", "classification", "local-attention", "multi-scale", "MedMNISTv2"]
+    },
+    {
+      "title": "Medical Image Classification with KAN-Integrated Transformers and Dilated Neighborhood Attention (MedViTV2)",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2502.13693",
+      "key_idea": "Introduces Dilated Neighborhood Attention (DiNA): tokens interact through expanded receptive fields using neighborhood/dilated patterns instead of dense all-to-all attention; reports improvements on MedMNIST and MedMNIST-C.",
+      "tags": ["medical", "classification", "neighborhood-attention", "dilated", "MedMNISTv2", "robustness"]
+    },
+    {
+      "title": "MedViT: A Robust Vision Transformer for Generalized Medical Image Classification",
+      "year": 2023,
+      "venue": "arXiv (journal version exists)",
+      "url": "https://arxiv.org/abs/2302.09462",
+      "key_idea": "Replaces quadratic attention with an efficient convolution-based attention substitute (different connectivity/interaction inductive bias), evaluated on a large standardized collection of MedMNIST-2D datasets.",
+      "tags": ["medical", "classification", "efficient-attention", "conv-attention", "MedMNIST-2D"]
+    },
+    {
+      "title": "CoMViT: An Efficient Vision Backbone for Supervised Classification in Medical Imaging",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2510.27442",
+      "key_idea": "Compact ViT redesign that includes diagonal masking (a constrained token interaction pattern) and pooling-style aggregation; reports results across multiple MedMNIST datasets.",
+      "tags": ["medical", "classification", "masked-attention", "sparse-pattern", "MedMNIST"]
+    },
+    {
+      "title": "Revisiting Self-Attention in Medical Transformers via Dependency Sparsification",
+      "year": 2024,
+      "venue": "MICCAI",
+      "url": "https://papers.miccai.org/miccai-2024/659-Paper1620.html",
+      "key_idea": "Dynamic sparsification: merges tokens into a small set of evolving prototypes, then queries attend to prototypes (token→prototype edges) instead of dense token→token all-to-all.",
+      "tags": ["medical", "sparse-attention", "prototype", "efficient"]
+    },
+    {
+      "title": "Vision GNN: An Image is Worth Graph of Nodes",
+      "year": 2022,
+      "venue": "NeurIPS",
+      "url": "https://arxiv.org/abs/2206.00272",
+      "key_idea": "Replaces attention with graph message passing over a kNN patch graph—tokens influence each other via explicit graph edges rather than dense attention.",
+      "tags": ["graph-based", "message-passing", "non-all-to-all", "vision-backbone"]
+    },
+    {
+      "title": "Hypergraph Vision Transformers: Images are More than Nodes, More than Edges",
+      "year": 2025,
+      "venue": "CVPR",
+      "url": "https://arxiv.org/abs/2504.08710",
+      "key_idea": "Uses hyperedges (higher-order group interactions) so token influence happens through hypergraph structures rather than pairwise all-to-all attention.",
+      "tags": ["hypergraph", "higher-order", "structured-attention"]
+    },
+    {
+      "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+      "year": 2021,
+      "venue": "ICCV",
+      "url": "https://arxiv.org/abs/2103.14030",
+      "key_idea": "Local window attention + shifted connections across windows: a canonical non-all-to-all pattern (good template to adapt to MedMNIST’s small images).",
+      "tags": ["local-attention", "shifted-windows", "hierarchical"]
+    },
+    {
+      "title": "Axial-DeepLab: Stand-Alone Axial-Attention for Panoptic Segmentation",
+      "year": 2020,
+      "venue": "ECCV",
+      "url": "https://arxiv.org/abs/2003.07853",
+      "key_idea": "Factorizes 2D attention into 1D attention along height then width—tokens interact through axis-wise patterns rather than full 2D all-to-all.",
+      "tags": ["axial-attention", "factorized", "efficient"]
+    },
+    {
+      "title": "Big Bird: Transformers for Longer Sequences",
+      "year": 2020,
+      "venue": "NeurIPS",
+      "url": "https://arxiv.org/abs/2007.14062",
+      "key_idea": "Sparse attention via local + random + global tokens; gives a general recipe for designing non-all-to-all connectivity patterns you can port to vision tokens.",
+      "tags": ["sparse-attention", "random-graph", "global-tokens"]
+    },
+    {
+      "title": "Rethinking Attention with Performers",
+      "year": 2021,
+      "venue": "ICLR",
+      "url": "https://arxiv.org/abs/2009.14794",
+      "key_idea": "Approximates attention with random-feature kernel maps (linear-time), changing how token interactions are computed (useful baseline when you redesign attention for MedMNIST).",
+      "tags": ["linear-attention", "kernel", "random-features"]
+    },
+    {
+      "title": "VMamba: Visual State Space Model",
+      "year": 2024,
+      "venue": "NeurIPS",
+      "url": "https://arxiv.org/abs/2401.10166",
+      "key_idea": "Replaces attention with 2D selective scans: tokens influence each other via directional scan routes rather than pairwise attention weights.",
+      "tags": ["state-space", "scan-based", "non-all-to-all", "linear-time"]
+    },
+    {
+      "title": "Vision-RWKV: Efficient and Scalable Visual Perception with RWKV-Like Architectures",
+      "year": 2025,
+      "venue": "ICLR",
+      "url": "https://arxiv.org/abs/2403.02308",
+      "key_idea": "Recurrent-style global mixing (RWKV dynamics) provides token influence through sequential/recurrent aggregation instead of all-to-all attention, while scaling well to higher resolutions.",
+      "tags": ["recurrent", "efficient", "global-mixing", "non-all-to-all"]
+    }
+  ]

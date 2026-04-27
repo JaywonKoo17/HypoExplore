@@ -1,0 +1,10 @@
+Current Configuration:
+{config_code}
+
+Best Accuracy So Far: {best_accuracy:.4f}
+
+Previous Refinement Attempts:
+{refinement_history}
+
+Training Logs:
+{stdout_log}
